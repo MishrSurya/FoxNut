@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- FoxNut Favicon -->
+  <defs>
+    <linearGradient id="foxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E23D28"/>
+      <stop offset="100%" style="stop-color:#B71C1C"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background Circle -->
+  <circle cx="16" cy="16" r="15" fill="url(#foxGrad)"/>
+  
+  <!-- Makhana/Lotus Symbol -->
+  <circle cx="16" cy="16" r="10" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
+  <circle cx="16" cy="16" r="6" fill="none" stroke="#FFF8E1" stroke-width="1.5"/>
+  <circle cx="16" cy="16" r="3" fill="#FFF8E1"/>
+  
+  <!-- Outer Ring -->
+  <circle cx="16" cy="16" r="14" fill="none" stroke="#FFF8E1" stroke-width="1" opacity="0.5"/>
+</svg>

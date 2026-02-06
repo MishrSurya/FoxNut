@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+  <!-- Madhubani-style Peacock Motif -->
+  <defs>
+    <style>
+      .peacock-line { fill: none; stroke: #1565C0; stroke-width: 2; }
+      .peacock-fill { fill: #2E7D32; }
+      .peacock-accent { fill: #F9A825; }
+      .peacock-red { fill: #E23D28; }
+    </style>
+  </defs>
+  
+  <!-- Body -->
+  <ellipse cx="40" cy="70" rx="20" ry="25" class="peacock-line"/>
+  <ellipse cx="40" cy="70" rx="15" ry="20" class="peacock-line"/>
+  
+  <!-- Neck -->
+  <path d="M 40 45 Q 35 30 40 20" class="peacock-line"/>
+  <path d="M 40 45 Q 45 30 40 20" class="peacock-line"/>
+  
+  <!-- Head -->
+  <circle cx="40" cy="15" r="8" class="peacock-line"/>
+  <circle cx="38" cy="13" r="2" fill="#212121"/>
+  
+  <!-- Crown -->
+  <line x1="40" y1="7" x2="40" y2="2" stroke="#F9A825" stroke-width="2"/>
+  <circle cx="40" cy="0" r="2" class="peacock-accent"/>
+  <line x1="36" y1="8" x2="33" y2="3" stroke="#F9A825" stroke-width="2"/>
+  <circle cx="32" cy="2" r="2" class="peacock-accent"/>
+  <line x1="44" y1="8" x2="47" y2="3" stroke="#F9A825" stroke-width="2"/>
+  <circle cx="48" cy="2" r="2" class="peacock-accent"/>
+  
+  <!-- Tail Feathers -->
+  <g transform="translate(55, 50)">
+    <ellipse cx="15" cy="0" rx="10" ry="25" class="peacock-line" transform="rotate(-20)"/>
+    <circle cx="10" cy="-15" r="5" class="peacock-fill"/>
+    <circle cx="10" cy="-15" r="3" class="peacock-accent"/>
+    
+    <ellipse cx="30" cy="5" rx="10" ry="25" class="peacock-line" transform="rotate(-5)"/>
+    <circle cx="28" cy="-12" r="5" class="peacock-fill"/>
+    <circle cx="28" cy="-12" r="3" class="peacock-accent"/>
+    
+    <ellipse cx="45" cy="10" rx="10" ry="25" class="peacock-line" transform="rotate(10)"/>
+    <circle cx="48" cy="-8" r="5" class="peacock-fill"/>
+    <circle cx="48" cy="-8" r="3" class="peacock-accent"/>
+  </g>
+  
+  <!-- Legs -->
+  <line x1="35" y1="90" x2="30" y2="98" stroke="#E23D28" stroke-width="2"/>
+  <line x1="45" y1="90" x2="50" y2="98" stroke="#E23D28" stroke-width="2"/>
+</svg>

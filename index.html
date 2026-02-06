@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FoxNut - Premium Makhana from Mithilanchal. Healthy, crunchy, guilt-free snacking inspired by centuries of tradition.">
+    <meta name="keywords" content="makhana, fox nuts, mithila, healthy snacks, protein snacks, indian snacks">
+    
+    <title>FoxNut | Premium Makhana from Mithilanchal</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="20" cy="20" r="6" fill="currentColor"/>
+                </svg>
+                <span>FoxNut</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="products.html" class="nav-link">Shop</a></li>
+                    <li><a href="about.html" class="nav-link">Our Story</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                
+                <a href="cart.html" class="cart-icon" aria-label="Shopping cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <!-- Decorative Mithila Art Elements -->
+        <img src="assets/images/fish-motif.svg" alt="" class="hero-decoration hero-decoration--fish" aria-hidden="true">
+        <img src="assets/images/peacock-motif.svg" alt="" class="hero-decoration hero-decoration--peacock" aria-hidden="true">
+        
+        <div class="container">
+            <div class="hero-content fade-in">
+                <span class="hero-subtitle text-hindi">मिथिला से, प्यार के साथ</span>
+                <h1 class="hero-title">
+                    Healthy Snacking,<br>
+                    <span>Reimagined.</span>
+                </h1>
+                <p class="hero-description">
+                    Premium Makhana crafted with centuries of Mithilanchal tradition. 
+                    High in protein, low in calories, absolutely irresistible.
+                </p>
+                <div class="hero-cta">
+                    <a href="products.html" class="btn btn-primary btn-lg">Shop Now</a>
+                    <a href="about.html" class="btn btn-secondary btn-lg">Our Story</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="section" style="padding: var(--space-xl) 0;">
+        <div class="container">
+            <div class="trust-bar flex-center gap-xl" style="flex-wrap: wrap; justify-content: center;">
+                <div class="trust-item flex-center gap-sm">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--mithila-green)" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span style="font-weight: 500;">FSSAI Certified</span>
+                </div>
+                <div class="trust-item flex-center gap-sm">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--mithila-green)" stroke-width="2">
+                        <rect x="1" y="3" width="15" height="13"/>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                        <circle cx="5.5" cy="18.5" r="2.5"/>
+                        <circle cx="18.5" cy="18.5" r="2.5"/>
+                    </svg>
+                    <span style="font-weight: 500;">Free Shipping ₹499+</span>
+                </div>
+                <div class="trust-item flex-center gap-sm">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--mithila-green)" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <span style="font-weight: 500;">100% Natural</span>
+                </div>
+                <div class="trust-item flex-center gap-sm">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--mithila-green)" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span style="font-weight: 500;">Made with Love</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section" id="featured">
+        <div class="container">
+            <div class="section-header text-center" style="margin-bottom: var(--space-2xl);">
+                <span class="hero-subtitle text-hindi">बेस्टसेलर्स</span>
+                <h2>Featured Products</h2>
+                <p style="max-width: 600px; margin: var(--space-md) auto 0;">
+                    Our most loved makhana flavors, handpicked from the heart of Mithilanchal
+                </p>
+            </div>
+            
+            <div class="products-grid grid grid-cols-3 gap-lg" id="featuredProducts">
+                <!-- Products loaded dynamically via JS -->
+                <div class="product-card card skeleton">
+                    <div class="card-image" style="background: var(--bg-secondary);"></div>
+                    <div class="card-body">
+                        <div style="height: 20px; background: var(--bg-secondary); margin-bottom: 10px;"></div>
+                        <div style="height: 24px; width: 60%; background: var(--bg-secondary);"></div>
+                    </div>
+                </div>
+                <div class="product-card card skeleton">
+                    <div class="card-image" style="background: var(--bg-secondary);"></div>
+                    <div class="card-body">
+                        <div style="height: 20px; background: var(--bg-secondary); margin-bottom: 10px;"></div>
+                        <div style="height: 24px; width: 60%; background: var(--bg-secondary);"></div>
+                    </div>
+                </div>
+                <div class="product-card card skeleton">
+                    <div class="card-image" style="background: var(--bg-secondary);"></div>
+                    <div class="card-body">
+                        <div style="height: 20px; background: var(--bg-secondary); margin-bottom: 10px;"></div>
+                        <div style="height: 24px; width: 60%; background: var(--bg-secondary);"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: var(--space-2xl);">
+                <a href="products.html" class="btn btn-secondary">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mithila Culture Section -->
+    <section class="section culture-section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-3xl); align-items: center;">
+                <div class="culture-image mithila-border" style="padding: var(--space-lg);">
+                    <img src="assets/images/mithila-culture.jpg" alt="Mithila art and culture" style="width: 100%; border-radius: var(--radius-md);">
+                </div>
+                <div class="culture-content">
+                    <span class="hero-subtitle text-hindi">हमारी विरासत</span>
+                    <h2 style="margin-bottom: var(--space-lg);">Rooted in Mithila Heritage</h2>
+                    <p>
+                        For centuries, the waters of Mithilanchal have nurtured the finest makhana in the world. 
+                        Each kernel carries the essence of this ancient land—where art, culture, and nature intertwine.
+                    </p>
+                    <p>
+                        Our Madhubani-inspired packaging pays homage to the legendary women artists of Mithila, 
+                        who for generations have transformed ordinary surfaces into extraordinary canvases of 
+                        vibrant colors and intricate patterns.
+                    </p>
+                    <ul style="list-style: none; margin: var(--space-lg) 0;">
+                        <li class="flex gap-sm" style="margin-bottom: var(--space-sm);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--mithila-green)" stroke="none">
+                                <path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/>
+                            </svg>
+                            <span>Hand-harvested from pristine waters</span>
+                        </li>
+                        <li class="flex gap-sm" style="margin-bottom: var(--space-sm);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--mithila-green)" stroke="none">
+                                <path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/>
+                            </svg>
+                            <span>Traditional roasting techniques</span>
+                        </li>
+                        <li class="flex gap-sm">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--mithila-green)" stroke="none">
+                                <path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/>
+                            </svg>
+                            <span>Supporting local farming communities</span>
+                        </li>
+                    </ul>
+                    <a href="about.html" class="btn btn-primary">Learn Our Story</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutritional Benefits -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center" style="margin-bottom: var(--space-2xl);">
+                <span class="hero-subtitle text-hindi">स्वास्थ्य लाभ</span>
+                <h2>Why Choose Makhana?</h2>
+            </div>
+            
+            <div class="grid grid-cols-4 gap-lg benefits-grid">
+                <div class="benefit-card text-center">
+                    <div class="benefit-icon" style="width: 80px; height: 80px; background: var(--mithila-yellow); border-radius: var(--radius-full); margin: 0 auto var(--space-md); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 2rem;">💪</span>
+                    </div>
+                    <h4>High Protein</h4>
+                    <p style="font-size: var(--text-sm);">9.7g protein per 100g for muscle recovery</p>
+                </div>
+                <div class="benefit-card text-center">
+                    <div class="benefit-icon" style="width: 80px; height: 80px; background: var(--mithila-green); border-radius: var(--radius-full); margin: 0 auto var(--space-md); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 2rem;">🪶</span>
+                    </div>
+                    <h4>Low Calorie</h4>
+                    <p style="font-size: var(--text-sm);">Guilt-free snacking with ~350 cal/100g</p>
+                </div>
+                <div class="benefit-card text-center">
+                    <div class="benefit-icon" style="width: 80px; height: 80px; background: var(--mithila-red); border-radius: var(--radius-full); margin: 0 auto var(--space-md); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 2rem;">❤️</span>
+                    </div>
+                    <h4>Heart Healthy</h4>
+                    <p style="font-size: var(--text-sm);">Almost zero fat, great for cholesterol</p>
+                </div>
+                <div class="benefit-card text-center">
+                    <div class="benefit-icon" style="width: 80px; height: 80px; background: var(--mithila-blue); border-radius: var(--radius-full); margin: 0 auto var(--space-md); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 2rem;">🌿</span>
+                    </div>
+                    <h4>Gluten Free</h4>
+                    <p style="font-size: var(--text-sm);">Safe for celiac and gluten-sensitive diets</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section" style="background: var(--mithila-red); color: var(--mithila-white);">
+        <div class="container text-center">
+            <h2 style="color: var(--mithila-white); margin-bottom: var(--space-md);">Join the FoxNut Family</h2>
+            <p style="color: rgba(255,255,255,0.9); max-width: 500px; margin: 0 auto var(--space-lg);">
+                Get exclusive offers, new flavor launches, and Mithila culture stories delivered to your inbox.
+            </p>
+            <form class="newsletter-form flex-center gap-md" style="max-width: 500px; margin: 0 auto; flex-wrap: wrap;" id="newsletterForm">
+                <input type="email" placeholder="Enter your email" class="form-input" style="flex: 1; min-width: 250px;" required>
+                <button type="submit" class="btn btn-accent">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">🦊 FoxNut</div>
+                    <p class="footer-tagline">
+                        Premium Makhana from the heart of Mithilanchal. Healthy snacking, reimagined.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Facebook">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html">Shop All</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="#featured">Bestsellers</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Help</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Track Order</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links">
+                        <li>📧 hello@foxnut.co</li>
+                        <li>📞 +91 98765 43210</li>
+                        <li>📍 Madhubani, Bihar</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2026 FoxNut. All rights reserved. Made with ❤️ in Mithilanchal.
+                </p>
+                <div class="footer-badges">
+                    <span style="font-size: var(--text-sm); opacity: 0.7;">FSSAI Lic: XXXXXXXXXX</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/supabase-client.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

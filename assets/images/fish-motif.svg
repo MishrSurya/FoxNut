@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <!-- Madhubani-style Fish Motif -->
+  <defs>
+    <style>
+      .fish-body { fill: none; stroke: #E23D28; stroke-width: 2; }
+      .fish-detail { fill: #F9A825; }
+      .fish-eye { fill: #212121; }
+    </style>
+  </defs>
+  
+  <!-- Fish Body Outline -->
+  <ellipse cx="45" cy="30" rx="35" ry="18" class="fish-body"/>
+  <ellipse cx="45" cy="30" rx="30" ry="14" class="fish-body"/>
+  
+  <!-- Scales Pattern -->
+  <circle cx="30" cy="25" r="4" class="fish-detail"/>
+  <circle cx="40" cy="25" r="4" class="fish-detail"/>
+  <circle cx="50" cy="25" r="4" class="fish-detail"/>
+  <circle cx="35" cy="33" r="4" class="fish-detail"/>
+  <circle cx="45" cy="33" r="4" class="fish-detail"/>
+  
+  <!-- Tail -->
+  <polygon points="80,30 95,15 95,45" class="fish-body"/>
+  <line x1="85" y1="22" x2="93" y2="18" stroke="#E23D28" stroke-width="1"/>
+  <line x1="85" y1="30" x2="95" y2="30" stroke="#E23D28" stroke-width="1"/>
+  <line x1="85" y1="38" x2="93" y2="42" stroke="#E23D28" stroke-width="1"/>
+  
+  <!-- Eye -->
+  <circle cx="18" cy="28" r="5" class="fish-body"/>
+  <circle cx="18" cy="28" r="2" class="fish-eye"/>
+  
+  <!-- Fins -->
+  <path d="M 40 12 Q 45 5 50 12" class="fish-body"/>
+  <path d="M 40 48 Q 45 55 50 48" class="fish-body"/>
+</svg>
