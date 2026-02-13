@@ -41,6 +41,7 @@ FoxNut.co is a premium makhana (fox nuts) e-commerce platform targeting the Indi
 FoxNut.co Web/
 ├── index.html          # Homepage
 ├── products.html       # Product listing
+├── product-detail.html # Product detail page
 ├── cart.html           # Shopping cart
 ├── checkout.html       # Checkout flow
 ├── about.html          # Brand story
@@ -60,7 +61,7 @@ FoxNut.co Web/
 │   ├── images/         # Product images, icons
 │   └── patterns/       # Madhubani SVG patterns
 └── architecture/
-    └── database-schema.sql  # Supabase schema
+    └── system-sop.md   # Architecture SOPs
 ```
 
 ## 🚀 Getting Started
@@ -98,6 +99,11 @@ Visit `http://localhost:8080`
 - ✅ Mobile-responsive design
 - ✅ Newsletter subscription
 - ✅ Trust badges & FSSAI display
+- ✅ Animated gradient hero (21st.dev inspired)
+- ✅ Infinite-scroll marquee trust bar
+- ✅ Customer testimonials section
+- ✅ Glassmorphism & glow hover effects
+- ✅ Backdrop blur navigation
 
 ## 🤝 Contributing
 
