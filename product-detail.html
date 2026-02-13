@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail — FoxNut.co</title>
+    <meta name="description" content="Premium Makhana from Mithila — crunchy, healthy, irresistible.">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Product Detail Styles */
+        .product-detail {
+            max-width: var(--max-width);
+            margin: 2rem auto;
+            padding: 0 var(--space-md);
+        }
+
+        .product-detail__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: start;
+        }
+
+        .product-detail__image-wrap {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            text-align: center;
+            position: sticky;
+            top: 100px;
+        }
+
+        .product-detail__image {
+            max-width: 100%;
+            height: auto;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+        }
+
+        .product-detail__info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .product-detail__breadcrumb {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .product-detail__breadcrumb a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .product-detail__breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .product-detail__category {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-detail__title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        .product-detail__short-desc {
+            font-size: var(--text-md);
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .product-detail__price-block {
+            display: flex;
+            align-items: baseline;
+            gap: var(--space-sm);
+        }
+
+        .product-detail__price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: var(--font-heading);
+        }
+
+        .product-detail__compare-price {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .product-detail__discount-badge {
+            background: var(--mithila-green);
+            color: white;
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            font-size: var(--text-sm);
+            font-weight: 600;
+        }
+
+        .product-detail__desc {
+            font-size: var(--text-base);
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        /* Quantity Selector */
+        .product-detail__qty {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .product-detail__qty label {
+            font-weight: 600;
+            min-width: 80px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: var(--bg-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: background 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .qty-value {
+            width: 50px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+        }
+
+        /* Add to Cart */
+        .product-detail__actions {
+            display: flex;
+            gap: var(--space-md);
+        }
+
+        .product-detail__actions .btn {
+            flex: 1;
+            padding: 14px 24px;
+            font-size: 1rem;
+        }
+
+        /* Nutrition Table */
+        .product-detail__nutrition {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+        }
+
+        .product-detail__nutrition h3 {
+            font-family: var(--font-heading);
+            margin-bottom: var(--space-md);
+            font-size: 1.2rem;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: var(--space-md);
+            text-align: center;
+        }
+
+        .nutrition-item {
+            background: var(--bg-primary);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .nutrition-item .value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .nutrition-item .label {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: block;
+            text-transform: capitalize;
+        }
+
+        /* Trust Features */
+        .product-detail__trust {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-sm);
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+
+        .trust-item .icon {
+            font-size: 1.2rem;
+        }
+
+        /* SKU */
+        .product-detail__sku {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        /* Loading State */
+        .product-loading {
+            text-align: center;
+            padding: 4rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-detail__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-detail__image-wrap {
+                position: static;
+            }
+
+            .product-detail__title {
+                font-size: 1.5rem;
+            }
+
+            .product-detail__price {
+                font-size: 1.6rem;
+            }
+
+            .product-detail__actions {
+                flex-direction: column;
+            }
+
+            .product-detail__trust {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <img src="assets/images/favicon.svg" alt="FoxNut" width="40" height="40">
+                <span class="nav__logo-text">FoxNut<span class="text-accent">.co</span></span>
+            </a>
+            <ul class="nav__menu" id="navMenu">
+                <li><a href="index.html" class="nav__link">Home</a></li>
+                <li><a href="products.html" class="nav__link nav__link--active">Shop</a></li>
+                <li><a href="about.html" class="nav__link">About</a></li>
+            </ul>
+            <div class="nav__actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+                <a href="cart.html" class="nav__cart" aria-label="Shopping cart">
+                    🛒 <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <button class="nav__toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="product-detail" id="productDetail">
+            <div class="product-loading" id="productLoading">
+                <p>Loading product...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__col">
+                    <h3 class="footer__title">FoxNut.co</h3>
+                    <p>Premium Makhana from the heart of Mithila. Crunchy, healthy, irresistible.</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Quick Links</h4>
+                    <a href="products.html">Shop All</a>
+                    <a href="about.html">Our Story</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Help</h4>
+                    <a href="#">Shipping Policy</a>
+                    <a href="#">Returns</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>© 2026 FoxNut.co — Made with ❤️ in Bihar</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        /**
+         * Product Detail Page Script
+         */
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('slug');
+
+            if (!slug) {
+                showError('No product specified.');
+                return;
+            }
+
+            try {
+                const { data: product, error } = await window.supabaseClient.getProductBySlug(slug);
+
+                if (error || !product) {
+                    showError('Product not found.');
+                    return;
+                }
+
+                renderProduct(product);
+
+                // Update page title
+                document.title = `${product.name} — FoxNut.co`;
+
+            } catch (err) {
+                console.error('Error loading product:', err);
+                showError('Unable to load product. Please try again.');
+            }
+        });
+
+        function renderProduct(product) {
+            const container = document.getElementById('productDetail');
+            const discount = product.compare_at_price
+                ? Math.round((1 - product.price / product.compare_at_price) * 100)
+                : 0;
+
+            // Build nutrition HTML
+            let nutritionHTML = '';
+            if (product.nutritional_info) {
+                const info = typeof product.nutritional_info === 'string'
+                    ? JSON.parse(product.nutritional_info)
+                    : product.nutritional_info;
+
+                nutritionHTML = `
+                    <div class="product-detail__nutrition">
+                        <h3>🥗 Nutritional Info <small style="font-weight: 400; color: var(--text-muted);">(per 100g)</small></h3>
+                        <div class="nutrition-grid">
+                            ${Object.entries(info).map(([key, value]) => `
+                                <div class="nutrition-item">
+                                    <span class="value">${value}</span>
+                                    <span class="label">${key}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="product-detail__breadcrumb">
+                    <a href="index.html">Home</a> / <a href="products.html">Shop</a> / ${product.name}
+                </div>
+
+                <div class="product-detail__grid">
+                    <div class="product-detail__image-wrap">
+                        <img src="${product.image_url || 'assets/images/placeholder.jpg'}" 
+                             alt="${product.name}" 
+                             class="product-detail__image"
+                             onerror="this.src='assets/images/placeholder.jpg'">
+                    </div>
+
+                    <div class="product-detail__info">
+                        <span class="product-detail__category">${product.category}</span>
+                        <h1 class="product-detail__title">${product.name}</h1>
+                        <p class="product-detail__short-desc">${product.short_description || ''}</p>
+
+                        <div class="product-detail__price-block">
+                            <span class="product-detail__price">₹${product.price.toLocaleString('en-IN')}</span>
+                            ${product.compare_at_price ? `
+                                <span class="product-detail__compare-price">₹${product.compare_at_price.toLocaleString('en-IN')}</span>
+                                <span class="product-detail__discount-badge">${discount}% OFF</span>
+                            ` : ''}
+                        </div>
+
+                        <p class="product-detail__desc">${product.description || ''}</p>
+
+                        <div class="product-detail__qty">
+                            <label>Quantity:</label>
+                            <div class="qty-controls">
+                                <button class="qty-btn" id="qtyMinus">−</button>
+                                <input type="text" class="qty-value" id="qtyValue" value="1" readonly>
+                                <button class="qty-btn" id="qtyPlus">+</button>
+                            </div>
+                        </div>
+
+                        <div class="product-detail__actions">
+                            <button class="btn btn-primary" id="addToCartBtn">🛒 Add to Cart</button>
+                            <a href="cart.html" class="btn btn-secondary" style="text-align: center;">View Cart</a>
+                        </div>
+
+                        <div class="product-detail__trust">
+                            <div class="trust-item"><span class="icon">🛡️</span> FSSAI Certified</div>
+                            <div class="trust-item"><span class="icon">🚚</span> Free Shipping ₹499+</div>
+                            <div class="trust-item"><span class="icon">🌿</span> 100% Natural</div>
+                            <div class="trust-item"><span class="icon">❤️</span> Made with Love</div>
+                        </div>
+
+                        ${nutritionHTML}
+
+                        <p class="product-detail__sku">
+                            SKU: ${product.sku || '—'} &nbsp;|&nbsp; Weight: ${product.weight_grams || 0}g
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            // Quantity controls
+            let qty = 1;
+            const qtyValue = document.getElementById('qtyValue');
+            document.getElementById('qtyMinus').addEventListener('click', () => {
+                if (qty > 1) { qty--; qtyValue.value = qty; }
+            });
+            document.getElementById('qtyPlus').addEventListener('click', () => {
+                if (qty < 10) { qty++; qtyValue.value = qty; }
+            });
+
+            // Add to Cart
+            document.getElementById('addToCartBtn').addEventListener('click', () => {
+                window.cart.addItem(product, qty);
+                const btn = document.getElementById('addToCartBtn');
+                btn.textContent = '✅ Added!';
+                btn.disabled = true;
+                setTimeout(() => {
+                    btn.textContent = '🛒 Add to Cart';
+                    btn.disabled = false;
+                }, 1500);
+            });
+        }
+
+        function showError(message) {
+            document.getElementById('productDetail').innerHTML = `
+                <div class="product-loading">
+                    <h2>😿 ${message}</h2>
+                    <p><a href="products.html" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">← Browse Products</a></p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>

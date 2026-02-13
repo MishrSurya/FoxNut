@@ -1,16 +1,18 @@
 /**
  * Supabase Client for FoxNut.co
  * Handles database operations for products, cart, and orders
+ * 
+ * Phase 2: Link — Now connected to live Supabase
  */
 
-// Configuration - In production, these would come from environment variables
-const SUPABASE_URL = 'https://your-project.supabase.co';
-const SUPABASE_ANON_KEY = 'your-anon-key';
+// Live Supabase credentials
+const SUPABASE_URL = 'https://iegobrubjjgbqleresix.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImllZ29icnViampnYnFsZXJlc2l4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAzMjk3MDEsImV4cCI6MjA4NTkwNTcwMX0.eF2kfYIzqR6zdC0K8nK7OuodZSsHw6KnAvit11izvNU';
 
-// For demo/development, use local mock data
-const USE_MOCK_DATA = true;
+// Set to false to use live Supabase, true for offline dev with mock data
+const USE_MOCK_DATA = false;
 
-// Mock product data (matches database schema)
+// Mock product data (fallback for offline development)
 const MOCK_PRODUCTS = [
     {
         id: '1',
@@ -118,14 +120,44 @@ const MOCK_PRODUCTS = [
 
 /**
  * Supabase Client Class
+ * Automatically falls back to mock data if Supabase SDK fails to load
  */
 class SupabaseClient {
     constructor() {
         this.useMock = USE_MOCK_DATA;
-        
-        if (!this.useMock && typeof supabase !== 'undefined') {
-            this.client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        this.client = null;
+
+        if (!this.useMock) {
+            try {
+                if (typeof supabase !== 'undefined' && supabase.createClient) {
+                    this.client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                    console.log('✅ Supabase connected:', SUPABASE_URL);
+                } else {
+                    console.warn('⚠️ Supabase SDK not loaded. Falling back to mock data.');
+                    this.useMock = true;
+                }
+            } catch (err) {
+                console.warn('⚠️ Supabase init failed:', err.message, '— using mock data');
+                this.useMock = true;
+            }
+        } else {
+            console.log('ℹ️ Running in mock mode (USE_MOCK_DATA = true)');
         }
+    }
+
+    /**
+     * Normalize product data from Supabase
+     * DECIMAL columns come back as strings — coerce to numbers
+     */
+    normalizeProduct(product) {
+        if (!product) return product;
+        return {
+            ...product,
+            price: Number(product.price),
+            compare_at_price: product.compare_at_price ? Number(product.compare_at_price) : null,
+            weight_grams: Number(product.weight_grams || 0),
+            stock_quantity: Number(product.stock_quantity || 0)
+        };
     }
 
     /**
@@ -134,18 +166,13 @@ class SupabaseClient {
     async getProducts(options = {}) {
         if (this.useMock) {
             let products = [...MOCK_PRODUCTS].filter(p => p.is_active);
-            
-            // Filter by category
+
             if (options.category && options.category !== 'all') {
                 products = products.filter(p => p.category === options.category);
             }
-            
-            // Filter featured only
             if (options.featured) {
                 products = products.filter(p => p.is_featured);
             }
-            
-            // Sort
             if (options.sort) {
                 switch (options.sort) {
                     case 'price-low':
@@ -159,24 +186,21 @@ class SupabaseClient {
                         break;
                 }
             }
-            
             return { data: products, error: null };
         }
-        
-        // Real Supabase query
+
+        // Live Supabase query
         let query = this.client
             .from('products')
             .select('*')
             .eq('is_active', true);
-        
+
         if (options.category && options.category !== 'all') {
             query = query.eq('category', options.category);
         }
-        
         if (options.featured) {
             query = query.eq('is_featured', true);
         }
-        
         if (options.sort) {
             switch (options.sort) {
                 case 'price-low':
@@ -190,8 +214,12 @@ class SupabaseClient {
                     break;
             }
         }
-        
-        return await query;
+
+        const { data, error } = await query;
+        if (error) {
+            console.error('Supabase getProducts error:', error);
+        }
+        return { data: data ? data.map(p => this.normalizeProduct(p)) : data, error };
     }
 
     /**
@@ -202,14 +230,14 @@ class SupabaseClient {
             const product = MOCK_PRODUCTS.find(p => p.slug === slug);
             return { data: product || null, error: product ? null : 'Not found' };
         }
-        
+
         const { data, error } = await this.client
             .from('products')
             .select('*')
             .eq('slug', slug)
             .single();
-        
-        return { data, error };
+
+        return { data: this.normalizeProduct(data), error };
     }
 
     /**
@@ -220,14 +248,14 @@ class SupabaseClient {
             const product = MOCK_PRODUCTS.find(p => p.id === id);
             return { data: product || null, error: product ? null : 'Not found' };
         }
-        
+
         const { data, error } = await this.client
             .from('products')
             .select('*')
             .eq('id', id)
             .single();
-        
-        return { data, error };
+
+        return { data: this.normalizeProduct(data), error };
     }
 
     /**
@@ -235,27 +263,33 @@ class SupabaseClient {
      */
     async subscribeNewsletter(email) {
         if (this.useMock) {
-            console.log('Newsletter subscription:', email);
+            console.log('Newsletter subscription (mock):', email);
             return { data: { email }, error: null };
         }
-        
-        return await this.client
+
+        const { data, error } = await this.client
             .from('newsletter_subscribers')
-            .insert([{ email }]);
+            .insert([{ email }])
+            .select()
+            .single();
+
+        if (error) {
+            console.error('Newsletter subscription error:', error);
+        }
+        return { data, error };
     }
 
     /**
      * Create order
      */
     async createOrder(orderData) {
+        const orderNumber = 'FN' + Date.now().toString().slice(-8);
+
         if (this.useMock) {
-            const orderNumber = 'FN' + Date.now().toString().slice(-8);
-            console.log('Order created:', orderNumber, orderData);
+            console.log('Order created (mock):', orderNumber, orderData);
             return { data: { order_number: orderNumber, ...orderData }, error: null };
         }
-        
-        const orderNumber = 'FN' + Date.now().toString().slice(-8);
-        
+
         const { data, error } = await this.client
             .from('orders')
             .insert([{
@@ -264,7 +298,40 @@ class SupabaseClient {
             }])
             .select()
             .single();
-        
+
+        if (error) {
+            console.error('Order creation error:', error);
+        }
+        return { data, error };
+    }
+
+    /**
+     * Create order items (linked to an order)
+     */
+    async createOrderItems(orderId, items) {
+        if (this.useMock) {
+            console.log('Order items created (mock):', orderId, items);
+            return { data: items, error: null };
+        }
+
+        const orderItems = items.map(item => ({
+            order_id: orderId,
+            product_id: item.product_id,
+            product_name: item.product_name,
+            product_sku: item.product_sku || null,
+            quantity: item.quantity,
+            unit_price: item.unit_price,
+            total: item.quantity * item.unit_price
+        }));
+
+        const { data, error } = await this.client
+            .from('order_items')
+            .insert(orderItems)
+            .select();
+
+        if (error) {
+            console.error('Order items creation error:', error);
+        }
         return { data, error };
     }
 }

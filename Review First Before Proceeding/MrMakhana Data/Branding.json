@@ -1,0 +1,146 @@
+{
+    "colorScheme": "light",
+    "fonts": [
+        {
+            "family": "Space Mono",
+            "role": "monospace"
+        },
+        {
+            "family": "Montserrat",
+            "role": "body"
+        }
+    ],
+    "colors": {
+        "primary": "#D67AC6",
+        "accent": "#4A90E2",
+        "background": "#FFFFFF",
+        "textPrimary": "#000000",
+        "link": "#F8FF24"
+    },
+    "typography": {
+        "fontFamilies": {
+            "primary": "Montserrat",
+            "heading": "Montserrat"
+        },
+        "fontStacks": {
+            "heading": [
+                "Montserrat",
+                "sans-serif"
+            ],
+            "body": [
+                "Space Mono",
+                "monospace"
+            ],
+            "paragraph": [
+                "Space Mono",
+                "monospace"
+            ]
+        },
+        "fontSizes": {
+            "h1": "32px",
+            "h2": "40px",
+            "body": "20px"
+        }
+    },
+    "spacing": {
+        "baseUnit": 4,
+        "borderRadius": "16px"
+    },
+    "components": {
+        "input": {
+            "background": "#000000",
+            "textColor": "#FFFFFF",
+            "borderColor": null,
+            "borderRadius": "9999px",
+            "borderRadiusCorners": {
+                "topLeft": "9999px",
+                "topRight": "9999px",
+                "bottomRight": "9999px",
+                "bottomLeft": "9999px"
+            },
+            "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px inset"
+        },
+        "buttonPrimary": {
+            "background": "#4A90E2",
+            "textColor": "#FFFFFF",
+            "borderColor": "#1A1A1A",
+            "borderRadius": "8px",
+            "borderRadiusCorners": {
+                "topLeft": "8px",
+                "topRight": "8px",
+                "bottomRight": "8px",
+                "bottomLeft": "8px"
+            },
+            "shadow": "rgb(26, 26, 26) 4px 4px 0px 0px"
+        },
+        "buttonSecondary": {
+            "background": "#FFFFFF",
+            "textColor": "#000000",
+            "borderRadius": "9999px",
+            "borderRadiusCorners": {
+                "topLeft": "9999px",
+                "topRight": "9999px",
+                "bottomRight": "9999px",
+                "bottomLeft": "9999px"
+            },
+            "shadow": "rgb(90, 255, 36) 0px 0px 0px 2px inset"
+        }
+    },
+    "images": {
+        "logo": "https://mrmakhana.com/cdn/shop/files/Layer_7.png?v=1750959731&width=100",
+        "favicon": "https://mrmakhana.com/cdn/shop/files/favicon.png?v=1758782285&width=32",
+        "ogImage": null,
+        "logoHref": "/",
+        "logoAlt": "MrMakhana"
+    },
+    "__framework_hints": [],
+    "__llm_logo_reasoning": {
+        "selectedIndex": 0,
+        "reasoning": "Selected #0 because it is visible, located in the header, and links to the homepage. The alt text matches the brand name 'MrMakhana', confirming it as the primary brand logo.",
+        "confidence": 0.95,
+        "source": "llm"
+    },
+    "__llm_button_reasoning": {
+        "primary": {
+            "index": 0,
+            "text": "Connect Here",
+            "reasoning": "Button #0 ('Connect Here') has a vibrant blue color (#4A90E2) which stands out as a primary CTA. It is action-oriented and uses a brand color, making it the most prominent call-to-action on the page."
+        },
+        "secondary": {
+            "index": 4,
+            "text": "Explore",
+            "reasoning": "Button #4 ('Explore') has a white background, providing a contrast to the primary button's vibrant color. It serves as a secondary action with a less prominent color."
+        },
+        "confidence": 0.95
+    },
+    "personality": {
+        "tone": "playful",
+        "energy": "high",
+        "targetAudience": "health-conscious snack consumers"
+    },
+    "designSystem": {
+        "framework": "custom",
+        "componentLibrary": ""
+    },
+    "confidence": {
+        "buttons": 0.95,
+        "colors": 0.9,
+        "overall": 0.925
+    },
+    "__llm_metadata": {
+        "logoSelection": {
+            "llmCalled": true,
+            "llmSucceeded": true,
+            "finalSource": "llm",
+            "rawLogoSelection": {
+                "selectedLogoIndex": 0,
+                "selectedLogoReasoning": "Selected #0 because it is visible, located in the header, and links to the homepage. The alt text matches the brand name 'MrMakhana', confirming it as the primary brand logo.",
+                "confidence": 0.95
+            }
+        },
+        "buttonClassification": {
+            "llmCalled": true,
+            "llmSucceeded": true
+        }
+    }
+}
